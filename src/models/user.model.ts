@@ -5,6 +5,8 @@ export interface IUser {
   name: string;
   email: string;
   password: string;
+  verificationCode: string;
+  isVerified: boolean;
 }
 
 const userSchema = new Schema<IUser>(
@@ -20,6 +22,13 @@ const userSchema = new Schema<IUser>(
     password: {
       type: String,
       required: true,
+    },
+    verificationCode: {
+      type: String,
+    },
+    isVerified: {
+      type: Boolean,
+      default: false,
     },
   },
   { timestamps: true },
